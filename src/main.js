@@ -88,7 +88,62 @@ function renderEnvelopeList() {
 
     const balanceEl = document.createElement('p');
     balanceEl.textContent = `残高: ¥${env.balance.toLocaleString()}`;
+    if (env.balance < 0) {
+      balanceEl.classList.add('negative');
+    }
     card.appendChild(balanceEl);
+
+    // 支出を記録ボタン（クラス record-expense を付与）
+    const spendBtn = document.createElement('button');
+    spendBtn.textContent = '支出を記録';
+    spendBtn.className = 'record-expense';
+    card.appendChild(spendBtn);
+
+    // 支出入力ダイアログ（クラス expense-dialog）
+    const dialog = document.createElement('div');
+    dialog.className = 'expense-dialog';
+    dialog.style.display = 'none';
+
+    const expenseInputLocal = document.createElement('input');
+    expenseInputLocal.type = 'number';
+    expenseInputLocal.min = '1';
+    expenseInputLocal.placeholder = '金額';
+
+    const confirmBtn = document.createElement('button');
+    confirmBtn.textContent = '確定';
+    const cancelBtn = document.createElement('button');
+    cancelBtn.textContent = 'キャンセル';
+
+    dialog.appendChild(expenseInputLocal);
+    dialog.appendChild(confirmBtn);
+    dialog.appendChild(cancelBtn);
+    card.appendChild(dialog);
+
+    // 支出を記録ボタンのクリック：全ダイアログを非表示にし、このダイアログのみ表示
+    spendBtn.addEventListener('click', () => {
+      document.querySelectorAll('.expense-dialog').forEach(d => {
+        d.style.display = 'none';
+      });
+      dialog.style.display = 'block';
+    });
+
+    // 確定ボタン
+    confirmBtn.addEventListener('click', () => {
+      const amount = parseInt(expenseInputLocal.value, 10);
+      if (isNaN(amount) || amount <= 0) {
+        alert('正の金額を入力してください。');
+        return;
+      }
+      envelopes[index].balance -= amount;
+      saveEnvelopes();
+      updateDisplay();
+    });
+
+    // キャンセルボタン
+    cancelBtn.addEventListener('click', () => {
+      dialog.style.display = 'none';
+      expenseInputLocal.value = '';
+    });
 
     envelopeListEl.appendChild(card);
   });
