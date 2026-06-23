@@ -14,6 +14,8 @@ body {
   padding: 2rem;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  max-width: 600px;
+  width: 100%;
 }
 
 #total-income {
@@ -26,4 +28,42 @@ button {
   padding: 0.5rem 1rem;
   font-size: 1rem;
   cursor: pointer;
+  margin: 0.5rem 0;
+}
+
+#envelope-inputs {
+  margin: 1rem 0;
+}
+
+#envelope-inputs input {
+  margin: 0 0.5rem;
+  padding: 0.4rem;
+  font-size: 1rem;
+}
+
+#envelope-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.envelope-card {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 1rem;
+  min-width: 180px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.envelope-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.envelope-card p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
 }

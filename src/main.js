@@ -11,8 +11,131 @@ app.appendChild(totalIncomeEl);
 // 封筒を作成ボタン
 const createBtn = document.createElement('button');
 createBtn.textContent = '封筒を作成';
-createBtn.addEventListener('click', () => {
-  console.log('封筒を作成がクリックされました');
-  // TODO: 封筒作成ロジックを実装
-});
 app.appendChild(createBtn);
+
+// 入力フォーム（非表示）
+const inputContainer = document.createElement('div');
+inputContainer.id = 'envelope-inputs';
+inputContainer.style.display = 'none';
+
+const nameInput = document.createElement('input');
+nameInput.type = 'text';
+nameInput.id = 'envelope-name-input';
+nameInput.placeholder = '封筒名';
+inputContainer.appendChild(nameInput);
+
+const amountInput = document.createElement('input');
+amountInput.type = 'number';
+amountInput.id = 'envelope-amount-input';
+amountInput.placeholder = '割り当て金額';
+amountInput.min = '1';
+inputContainer.appendChild(amountInput);
+
+const addBtn = document.createElement('button');
+addBtn.textContent = '追加';
+addBtn.id = 'add-envelope-btn';
+inputContainer.appendChild(addBtn);
+
+app.appendChild(inputContainer);
+
+// 封筒一覧コンテナ
+const envelopeListEl = document.createElement('div');
+envelopeListEl.id = 'envelope-list';
+app.appendChild(envelopeListEl);
+
+// データ
+let envelopes = [];
+
+// 封筒データを読み込み
+function loadEnvelopes() {
+  const stored = localStorage.getItem('envelopes');
+  if (stored) {
+    try {
+      envelopes = JSON.parse(stored);
+    } catch (e) {
+      envelopes = [];
+    }
+  } else {
+    envelopes = [];
+  }
+}
+
+// 封筒データを保存
+function saveEnvelopes() {
+  localStorage.setItem('envelopes', JSON.stringify(envelopes));
+}
+
+// 総収入を更新
+function updateTotalIncome() {
+  const total = envelopes.reduce((sum, env) => sum + env.allocation, 0);
+  totalIncomeEl.textContent = `総収入: ¥${total.toLocaleString()}`;
+}
+
+// 封筒一覧を描画
+function renderEnvelopeList() {
+  envelopeListEl.innerHTML = '';
+  envelopes.forEach((env, index) => {
+    const card = document.createElement('div');
+    card.className = 'envelope-card';
+
+    const nameEl = document.createElement('h3');
+    nameEl.textContent = env.name;
+    card.appendChild(nameEl);
+
+    const allocationEl = document.createElement('p');
+    allocationEl.textContent = `割り当て額: ¥${env.allocation.toLocaleString()}`;
+    card.appendChild(allocationEl);
+
+    const balanceEl = document.createElement('p');
+    balanceEl.textContent = `残高: ¥${env.balance.toLocaleString()}`;
+    card.appendChild(balanceEl);
+
+    envelopeListEl.appendChild(card);
+  });
+}
+
+// 表示更新（合計 & 一覧）
+function updateDisplay() {
+  updateTotalIncome();
+  renderEnvelopeList();
+}
+
+// 追加ボタン処理
+addBtn.addEventListener('click', () => {
+  const name = nameInput.value.trim();
+  const amount = parseInt(amountInput.value, 10);
+
+  if (name === '' || isNaN(amount) || amount <= 0) {
+    alert('封筒名と正の金額を入力してください。');
+    return;
+  }
+
+  const newEnvelope = {
+    name,
+    allocation: amount,
+    balance: amount, // 残高は割り当て額と同額で始まる
+  };
+
+  envelopes.push(newEnvelope);
+  saveEnvelopes();
+  updateDisplay();
+
+  // 入力欄をクリア
+  nameInput.value = '';
+  amountInput.value = '';
+});
+
+// 封筒を作成ボタンで入力フォームの表示／非表示を切り替え
+createBtn.addEventListener('click', () => {
+  const isHidden = inputContainer.style.display === 'none';
+  inputContainer.style.display = isHidden ? 'block' : 'none';
+  if (isHidden) {
+    createBtn.textContent = '入力欄を閉じる';
+  } else {
+    createBtn.textContent = '封筒を作成';
+  }
+});
+
+// 初期化：データ読み込み → 表示
+loadEnvelopes();
+updateDisplay();
