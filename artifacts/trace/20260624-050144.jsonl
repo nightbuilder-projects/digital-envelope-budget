@@ -28,3 +28,4 @@
 {"ts": 1782245195.434, "iter": 3, "kind": "executor", "attempt": 2, "build_ok": true, "test_ok": null, "hard_fail": false, "console_errors": [], "dom_html_len": 426, "sel_results": {".envelope-card .record-expense": false, ".envelope-card .expense-dialog": false}}
 {"ts": 1782245195.435, "iter": 3, "kind": "gate", "attempt": 2, "name": "acceptance", "severity": "hard", "evidence": "期待した要素が描画されていない: .envelope-card .record-expense, .envelope-card .expense-dialog", "location": ""}
 {"ts": 1782245195.435, "iter": 3, "kind": "reviewer", "attempt": 2, "verdict": "NG", "reason": "acceptance: 期待した要素が描画されていない: .envelope-card .record-expense, .envelope-card .expense-dialog", "fix_hint": "次のセレクタに当たる要素が画面に存在しません。これらが #app に描画されるように実装してください: .envelope-card .record-expense, .envelope-card .expense-dialog"}
+{"ts": 1782245195.517, "iter": 3, "kind": "run_end", "iterations": 3, "spent_jpy": 5.53, "finished": false}
