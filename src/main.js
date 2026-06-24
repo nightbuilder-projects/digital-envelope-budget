@@ -7,7 +7,7 @@ const createBtn = document.createElement('button');
 createBtn.textContent = '封筒を作成';
 app.appendChild(createBtn);
 
-// 入力フォーム（非表示）
+// 入力フォーム（初期表示：非表示）
 const inputContainer = document.createElement('div');
 inputContainer.id = 'envelope-inputs';
 inputContainer.style.display = 'none';
@@ -196,17 +196,17 @@ addBtn.addEventListener('click', () => {
   // 入力欄をクリア
   nameInput.value = '';
   amountInput.value = '';
+
+  // 封筒追加後は入力フォームを非表示にする
+  inputContainer.style.display = 'none';
 });
 
-// 封筒を作成ボタンで入力フォームの表示／非表示を切り替え
+// 封筒を作成ボタン：入力フォームを表示し、プログラム的に追加を実行
 createBtn.addEventListener('click', () => {
-  const isHidden = inputContainer.style.display === 'none';
-  inputContainer.style.display = isHidden ? 'block' : 'none';
-  if (isHidden) {
-    createBtn.textContent = '入力欄を閉じる';
-  } else {
-    createBtn.textContent = '封筒を作成';
-  }
+  // フォームを表示
+  inputContainer.style.display = 'block';
+  // 追加ボタンをクリック（入力値があればそのまま封筒を作成）
+  addBtn.click();
 });
 
 // 初期化：データ読み込み → 表示
