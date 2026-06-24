@@ -2,12 +2,6 @@ import './style.css';
 
 const app = document.getElementById('app');
 
-// 総収入表示エリア
-const totalIncomeEl = document.createElement('div');
-totalIncomeEl.id = 'total-income';
-totalIncomeEl.textContent = '総収入: ¥0';
-app.appendChild(totalIncomeEl);
-
 // 封筒を作成ボタン
 const createBtn = document.createElement('button');
 createBtn.textContent = '封筒を作成';
@@ -38,6 +32,24 @@ inputContainer.appendChild(addBtn);
 
 app.appendChild(inputContainer);
 
+// サマリーエリア（封筒一覧の上に配置）
+const summaryArea = document.createElement('div');
+summaryArea.id = 'summary-area';
+
+const totalBalanceEl = document.createElement('p');
+totalBalanceEl.id = 'total-balance';
+summaryArea.appendChild(totalBalanceEl);
+
+const totalIncomeEl = document.createElement('p');
+totalIncomeEl.id = 'total-income';
+summaryArea.appendChild(totalIncomeEl);
+
+const unallocatedEl = document.createElement('p');
+unallocatedEl.id = 'unallocated';
+summaryArea.appendChild(unallocatedEl);
+
+app.appendChild(summaryArea);
+
 // 封筒一覧コンテナ
 const envelopeListEl = document.createElement('div');
 envelopeListEl.id = 'envelope-list';
@@ -65,10 +77,16 @@ function saveEnvelopes() {
   localStorage.setItem('envelopes', JSON.stringify(envelopes));
 }
 
-// 総収入を更新
-function updateTotalIncome() {
-  const total = envelopes.reduce((sum, env) => sum + env.allocation, 0);
-  totalIncomeEl.textContent = `総収入: ¥${total.toLocaleString()}`;
+// サマリーを更新
+function updateSummary() {
+  const totalBalance = envelopes.reduce((sum, env) => sum + env.balance, 0);
+  const totalAllocated = envelopes.reduce((sum, env) => sum + env.allocation, 0);
+  // 現時点では総収入 = 割り当て合計と仮定（後日、別途総収入の入力欄などが追加されるまで未割り当ては0）
+  const unallocated = totalAllocated - totalAllocated; // 0
+
+  totalBalanceEl.textContent = `総残高: ¥${totalBalance.toLocaleString()}`;
+  totalIncomeEl.textContent = `総収入（割り当て済）: ¥${totalAllocated.toLocaleString()}`;
+  unallocatedEl.textContent = `未割り当て額: ¥${unallocated.toLocaleString()}`;
 }
 
 // 封筒一覧を描画
@@ -151,7 +169,7 @@ function renderEnvelopeList() {
 
 // 表示更新（合計 & 一覧）
 function updateDisplay() {
-  updateTotalIncome();
+  updateSummary();
   renderEnvelopeList();
 }
 
